@@ -1,0 +1,17 @@
+{
+  "input_path": "C:\\Users\\LENOVO\\OneDrive\\Documents\\smartApply\\ai-engine\\data\\rag\\prepared_documents.json",
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "sentence_transformers_version": null,
+  "embedding_dimensions": 384,
+  "embedding_dtype": "float32",
+  "embedding_normalized": true,
+  "prepared_document_count": 0,
+  "chunk_count": 0,
+  "chunk_size_requested": 400,
+  "chunk_size_effective": null,
+  "chunk_overlap": 50,
+  "tokenization_method": "not loaded; no prepared documents",
+  "model_max_sequence_length": null,
+  "embedding_row_chunk_ids": [],
+  "generated_at_utc": "2026-12-05T05:08:47.315604+00:00"
+}

@@ -1,0 +1,45 @@
+{
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "requested_revision": "main",
+  "resolved_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "sentence_transformers_version": "4.1.0",
+  "embedding_dimensions": 384,
+  "embedding_normalized": false,
+  "text_preprocessing": "NFKC normalization; control-character removal; whitespace collapse",
+  "input_dataset": "C:\\Users\\LENOVO\\OneDrive\\Documents\\smartApply\\ai-engine\\data\\ml\\resume_job_matches.csv",
+  "record_count": 8,
+  "artifacts": {
+    "resume": {
+      "filename": "resume_embeddings.npz",
+      "record_ids": [
+        "synthetic-candidate-001::synthetic-job-001",
+        "synthetic-candidate-002::synthetic-job-002",
+        "synthetic-candidate-003::synthetic-job-003",
+        "synthetic-candidate-004::synthetic-job-004",
+        "synthetic-candidate-005::synthetic-job-005",
+        "synthetic-candidate-006::synthetic-job-006",
+        "synthetic-candidate-007::synthetic-job-007",
+        "synthetic-candidate-008::synthetic-job-008"
+      ],
+      "text_fingerprint": "ea63515ed8fc3794138dd06e5d21b0f3ac7def9044943ec058edc7c4f52b5b84"
+    },
+    "job_description": {
+      "filename": "job_description_embeddings.npz",
+      "record_ids": [
+        "synthetic-candidate-001::synthetic-job-001",
+        "synthetic-candidate-002::synthetic-job-002",
+        "synthetic-candidate-003::synthetic-job-003",
+        "synthetic-candidate-004::synthetic-job-004",
+        "synthetic-candidate-005::synthetic-job-005",
+        "synthetic-candidate-006::synthetic-job-006",
+        "synthetic-candidate-007::synthetic-job-007",
+        "synthetic-candidate-008::synthetic-job-008"
+      ],
+      "text_fingerprint": "9e1616b8c453fac5eb28dfc18c38897970f7dcb71728197d29d97cca06ccf7b3"
+    }
+  },
+  "unique_nonempty_texts_encoded_this_run": 0,
+  "resume_embeddings_reused": true,
+  "job_embeddings_reused": true,
+  "generated_at_utc": "2026-12-05T04:07:00.279308+00:00"
+}

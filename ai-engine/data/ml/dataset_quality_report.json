@@ -1,0 +1,221 @@
+{
+  "generated_at_utc": "2026-12-05T04:42:50.142672+00:00",
+  "dataset_path": "C:\\Users\\LENOVO\\OneDrive\\Documents\\smartApply\\ai-engine\\data\\ml\\resume_job_matches.csv",
+  "dataset_size": 8,
+  "structural_validation": {
+    "is_valid": true,
+    "errors": [],
+    "required_columns": [
+      "candidate_id",
+      "job_id",
+      "resume_text",
+      "job_description",
+      "candidate_skills",
+      "required_skills",
+      "experience",
+      "required_experience",
+      "education",
+      "job_title",
+      "matching_label",
+      "is_synthetic"
+    ],
+    "observed_columns": [
+      "candidate_id",
+      "job_id",
+      "resume_text",
+      "job_description",
+      "candidate_skills",
+      "required_skills",
+      "experience",
+      "required_experience",
+      "education",
+      "job_title",
+      "matching_label",
+      "is_synthetic"
+    ],
+    "missing_columns": [],
+    "unexpected_columns": [],
+    "storage_type_note": "CSV cells are read as strings. Experience fields are validated as finite non-negative numbers; labels as exact binary tokens; is_synthetic as a boolean token.",
+    "expected_data_types": {
+      "candidate_id": "string identifier",
+      "job_id": "string identifier",
+      "resume_text": "non-empty text",
+      "job_description": "non-empty text",
+      "candidate_skills": "semicolon-separated text",
+      "required_skills": "semicolon-separated text",
+      "experience": "optional finite non-negative years",
+      "required_experience": "optional finite non-negative years",
+      "education": "text (may be unavailable)",
+      "job_title": "text",
+      "matching_label": "binary integer token: 0 or 1",
+      "is_synthetic": "boolean token: true or false"
+    }
+  },
+  "record_provenance": {
+    "synthetic_record_count": 8,
+    "non_synthetic_record_count": 0,
+    "synthetic_id_record_count": 8,
+    "all_records_marked_synthetic": true,
+    "data_source": "Synthetic examples authored in scripts/dataset/create_dataset.py; no real resumes, job API results, or external dataset rows are used."
+  },
+  "class_distribution": {
+    "0": {
+      "meaning": "Poor Match",
+      "count": 3
+    },
+    "1": {
+      "meaning": "Good Match",
+      "count": 5
+    },
+    "invalid_label_count": 0,
+    "invalid_label_rows": []
+  },
+  "missing_values": {
+    "total": 0,
+    "by_column": {
+      "candidate_id": 0,
+      "job_id": 0,
+      "resume_text": 0,
+      "job_description": 0,
+      "candidate_skills": 0,
+      "required_skills": 0,
+      "experience": 0,
+      "required_experience": 0,
+      "education": 0,
+      "job_title": 0,
+      "matching_label": 0,
+      "is_synthetic": 0
+    },
+    "missing_experience_by_column": {
+      "experience": 0,
+      "required_experience": 0
+    }
+  },
+  "empty_text": {
+    "counts_by_column": {
+      "resume_text": 0,
+      "job_description": 0
+    },
+    "records": []
+  },
+  "experience_validation": {
+    "invalid_count": 0,
+    "invalid_values": [],
+    "unit": "years"
+  },
+  "duplicates": {
+    "exact_duplicate_records": 0,
+    "duplicate_resume_job_pairs": 0,
+    "duplicate_candidate_ids": {
+      "distinct_values_repeated": 0,
+      "excess_occurrences": 0,
+      "values": {}
+    },
+    "duplicate_job_ids": {
+      "distinct_values_repeated": 0,
+      "excess_occurrences": 0,
+      "values": {}
+    }
+  },
+  "label_quality_audit": {
+    "assignment_method": "Synthetic labels were manually authored as per-record hard-coded values; there is no runtime rule that assigns labels.",
+    "origin": "Labels are literal hard-coded values in the SYNTHETIC_RECORDS entries in scripts/dataset/create_dataset.py. They were deliberately assigned to synthetic examples against the documented rubric; they are not produced by a runtime label-generation function.",
+    "documented_methodology": {
+      "good_match": "1 when at least 60% of explicitly listed required skills are present, candidate experience meets the stated requirement, and stated education satisfies the job requirement.",
+      "poor_match": "0 when any of those documented conditions is not met."
+    },
+    "runtime_rule_assignment": false,
+    "independently_human_reviewed": false,
+    "manual_human_reviewed": false,
+    "real_hiring_outcome_labels": false,
+    "synthetic_labels_are_rule_aligned": true,
+    "bias_and_circularity": [
+      "The synthetic label rubric is a deterministic matching rule, not evidence of actual hiring decisions.",
+      "Required-skill coverage, experience difference, and education match are also model input features; training on these labels can simply learn the label-generation rule.",
+      "Feature-derived diagnostic agreement is not an independent review and must not be interpreted as validation of label quality.",
+      "The rubric may encode arbitrary thresholds, overlook semantic relevance and relevant experience context, and treat credentials too rigidly.",
+      "No evidence of annotator disagreement, confidence, rationale, or adjudication is present."
+    ],
+    "existing_labels_modified": false
+  },
+  "feature_dataset_audit": {
+    "path": "C:\\Users\\LENOVO\\OneDrive\\Documents\\smartApply\\ai-engine\\data\\processed\\feature_dataset.csv",
+    "record_count": 8,
+    "columns": [
+      "record_id",
+      "semantic_similarity",
+      "skills_overlap",
+      "required_skills_coverage",
+      "experience_difference",
+      "experience_available",
+      "education_match",
+      "education_available",
+      "matching_label"
+    ],
+    "missing_required_columns": [],
+    "unexpected_columns": [],
+    "record_count_matches_original": true,
+    "record_ids_match_original_order": true,
+    "labels_match_original_order": true,
+    "duplicate_record_ids": {
+      "distinct_values_repeated": 0,
+      "excess_occurrences": 0,
+      "values": {}
+    },
+    "target_leakage_audit": {
+      "matching_label_present_as_target_column": true,
+      "matching_label_in_model_input_columns": false,
+      "record_id_in_model_input_columns": false,
+      "raw_resume_text_in_feature_dataset": false,
+      "raw_job_description_in_feature_dataset": false,
+      "input_feature_columns": [
+        "semantic_similarity",
+        "skills_overlap",
+        "required_skills_coverage",
+        "experience_difference",
+        "experience_available",
+        "education_match",
+        "education_available"
+      ],
+      "assessment": "No direct target or raw-text leakage is present in the declared model input columns; matching_label is retained separately as the target. The target is nevertheless circular with the engineered skills, experience, and education features because labels follow the same rule."
+    },
+    "documented_rule_label_alignment": {
+      "rule": "Diagnostic reconstruction only: Good Match (1) when required_skills_coverage >= 0.60, experience_difference >= 0 years, and education_match == 1; otherwise Poor Match (0). This is not used to assign or change labels.",
+      "evaluable_rows": 8,
+      "matching_existing_labels": 8,
+      "agreement_fraction": 1.0,
+      "warning": "Diagnostic only; existing labels were not changed. Exact agreement shows label-feature circularity, not label quality."
+    }
+  },
+  "target_leakage_assessment": {
+    "target_column_as_model_input": false,
+    "record_identifier_as_model_input": false,
+    "raw_resume_or_job_text_as_model_input": false,
+    "target_construction_circularity": true,
+    "note": "Step 3's declared model feature list excludes matching_label, record_id, and raw text. However, the target itself is constructed from criteria represented by engineered input features."
+  },
+  "quality_findings": [
+    {
+      "severity": "critical",
+      "code": "SYNTHETIC_ONLY",
+      "finding": "All current records are explicitly marked synthetic; none are real-world resumes, jobs, or hiring outcomes."
+    },
+    {
+      "severity": "high",
+      "code": "RULE_DERIVED_LABEL_CIRCULARITY",
+      "finding": "Labels were hard-coded in the synthetic creation records using a rule based on required skills, experience, and education. Those same concepts are engineered input features. The diagnostic rule reproduces all evaluable labels; this measures circularity, not human-reviewed label validity."
+    },
+    {
+      "severity": "high",
+      "code": "NO_HUMAN_ANNOTATION_EVIDENCE",
+      "finding": "The repository has no annotator identities, independent reviews, evidence citations, confidence ratings, or adjudication records."
+    },
+    {
+      "severity": "high",
+      "code": "SMALL_SAMPLE",
+      "finding": "Eight records are far too few to represent candidate/job diversity or support reliable model generalization."
+    }
+  ],
+  "dataset_quality_assessment": "Structurally valid for a development fixture, but unsuitable for real-world model claims because it contains only synthetic, rule-aligned labels and eight records.",
+  "source_files_modified": false
+}

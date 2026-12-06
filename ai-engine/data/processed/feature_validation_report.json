@@ -1,0 +1,65 @@
+{
+  "generated_at_utc": "2026-12-05T04:07:00.916456+00:00",
+  "input_dataset": "C:\\Users\\LENOVO\\OneDrive\\Documents\\smartApply\\ai-engine\\data\\ml\\resume_job_matches.csv",
+  "feature_dataset": "C:\\Users\\LENOVO\\OneDrive\\Documents\\smartApply\\ai-engine\\data\\processed\\feature_dataset.csv",
+  "input_record_count": 8,
+  "output_record_count": 8,
+  "missing_values_by_numeric_feature": {
+    "semantic_similarity": 0,
+    "skills_overlap": 0,
+    "required_skills_coverage": 0,
+    "experience_difference": 0,
+    "experience_available": 0,
+    "education_match": 0,
+    "education_available": 0
+  },
+  "feature_ranges": {
+    "semantic_similarity": {
+      "minimum": 0.5920966050867129,
+      "maximum": 0.8577606827730256
+    },
+    "skills_overlap": {
+      "minimum": 0.5,
+      "maximum": 1.0
+    },
+    "required_skills_coverage": {
+      "minimum": 0.5,
+      "maximum": 1.0
+    },
+    "experience_difference": {
+      "minimum": -4.0,
+      "maximum": 3.0
+    },
+    "experience_available": {
+      "minimum": 1.0,
+      "maximum": 1.0
+    },
+    "education_match": {
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "education_available": {
+      "minimum": 1.0,
+      "maximum": 1.0
+    }
+  },
+  "target_label_counts": {
+    "0": 3,
+    "1": 5
+  },
+  "checks": {
+    "input_output_record_counts_match": true,
+    "record_order_and_ids_preserved": true,
+    "no_missing_numeric_features": true,
+    "all_numeric_features_finite": true,
+    "similarity_in_range": true,
+    "skill_features_in_range": true,
+    "experience_units_years": true,
+    "education_rules_validated": true,
+    "target_labels_unchanged": true,
+    "no_target_or_raw_text_leakage": true,
+    "embedding_ids_match_source_order": true
+  },
+  "is_valid": true,
+  "errors": []
+}

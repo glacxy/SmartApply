@@ -1,0 +1,9 @@
+record_id,semantic_similarity,skills_overlap,required_skills_coverage,experience_difference,experience_available,education_match,education_available,matching_label
+synthetic-candidate-001::synthetic-job-001,0.8577606827730256,0.75,1.0,1.0,1.0,1.0,1.0,1
+synthetic-candidate-002::synthetic-job-002,0.7396178151994692,0.75,1.0,1.0,1.0,1.0,1.0,1
+synthetic-candidate-003::synthetic-job-003,0.6417804357977757,0.75,0.75,-2.0,1.0,1.0,1.0,0
+synthetic-candidate-004::synthetic-job-004,0.6218587453332193,0.5,0.5,-4.0,1.0,0.0,1.0,0
+synthetic-candidate-005::synthetic-job-005,0.7290950396369043,0.75,1.0,1.0,1.0,1.0,1.0,1
+synthetic-candidate-006::synthetic-job-006,0.5920966050867129,0.75,1.0,1.0,1.0,1.0,1.0,1
+synthetic-candidate-007::synthetic-job-007,0.712380309112913,1.0,1.0,3.0,1.0,0.0,1.0,0
+synthetic-candidate-008::synthetic-job-008,0.8303598268833076,0.75,1.0,1.0,1.0,1.0,1.0,1

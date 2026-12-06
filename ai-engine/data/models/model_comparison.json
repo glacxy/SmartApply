@@ -1,0 +1,209 @@
+{
+  "generated_at_utc": "2026-12-05T04:35:55.615329+00:00",
+  "dataset": {
+    "path": "C:\\Users\\LENOVO\\OneDrive\\Documents\\smartApply\\ai-engine\\data\\processed\\feature_dataset.csv",
+    "record_count": 8,
+    "class_distribution": {
+      "0": 3,
+      "1": 5
+    },
+    "sha256": "785ba154cfb8cef361dddc3785d2574457ebafe4adfacd686d2566bac3162be0",
+    "synthetic_data_warning": "The dataset has only 8 synthetic records and is not representative of real candidates, jobs, or hiring outcomes."
+  },
+  "verification": {
+    "artifacts_and_reports_loaded": true,
+    "feature_columns_match": true,
+    "target_column_matches": true,
+    "binary_label_mapping_matches": true,
+    "model_dataset_paths_match_current_dataset": true,
+    "logistic_regression_dataset_sha256_matches": true,
+    "random_forest_dataset_sha256_available": false,
+    "random_forest_dataset_sha256_matches": null,
+    "same_train_test_record_ids": true,
+    "train_test_ids_match_reproduced_split": true,
+    "current_target_distributions_match_reports": true,
+    "saved_predictions_and_metrics_reproduced": true
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "training_sample_count": 6,
+    "testing_sample_count": 2,
+    "training_record_ids": [
+      "synthetic-candidate-002::synthetic-job-002",
+      "synthetic-candidate-003::synthetic-job-003",
+      "synthetic-candidate-004::synthetic-job-004",
+      "synthetic-candidate-001::synthetic-job-001",
+      "synthetic-candidate-005::synthetic-job-005",
+      "synthetic-candidate-006::synthetic-job-006"
+    ],
+    "test_record_ids": [
+      "synthetic-candidate-008::synthetic-job-008",
+      "synthetic-candidate-007::synthetic-job-007"
+    ],
+    "training_class_distribution": {
+      "0": 2,
+      "1": 4
+    },
+    "test_class_distribution": {
+      "0": 1,
+      "1": 1
+    }
+  },
+  "comparison_table": [
+    {
+      "metric": "accuracy",
+      "test_sample_count": 2,
+      "logistic_regression": 0.5,
+      "random_forest": 0.5,
+      "random_forest_minus_logistic_regression": 0.0
+    },
+    {
+      "metric": "precision_good_match",
+      "test_sample_count": 2,
+      "logistic_regression": 0.5,
+      "random_forest": 0.5,
+      "random_forest_minus_logistic_regression": 0.0
+    },
+    {
+      "metric": "recall_good_match",
+      "test_sample_count": 2,
+      "logistic_regression": 1.0,
+      "random_forest": 1.0,
+      "random_forest_minus_logistic_regression": 0.0
+    },
+    {
+      "metric": "f1_good_match",
+      "test_sample_count": 2,
+      "logistic_regression": 0.6666666666666666,
+      "random_forest": 0.6666666666666666,
+      "random_forest_minus_logistic_regression": 0.0
+    }
+  ],
+  "confusion_matrices": {
+    "axis_order": "rows=actual [0,1], columns=predicted [0,1]",
+    "labels": [
+      "Poor Match (0)",
+      "Good Match (1)"
+    ],
+    "logistic_regression": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "random_forest": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "prediction_comparison": {
+    "records": [
+      {
+        "record_id": "synthetic-candidate-008::synthetic-job-008",
+        "actual_label": 1,
+        "actual_name": "Good Match",
+        "logistic_regression_prediction": 1,
+        "logistic_regression_probability_good_match": 0.8740141071829663,
+        "random_forest_prediction": 1,
+        "random_forest_probability_good_match": 0.99,
+        "same_predicted_class": true,
+        "random_forest_minus_logistic_probability": 0.11598589281703364
+      },
+      {
+        "record_id": "synthetic-candidate-007::synthetic-job-007",
+        "actual_label": 0,
+        "actual_name": "Poor Match",
+        "logistic_regression_prediction": 1,
+        "logistic_regression_probability_good_match": 0.912639470165097,
+        "random_forest_prediction": 1,
+        "random_forest_probability_good_match": 0.86,
+        "same_predicted_class": true,
+        "random_forest_minus_logistic_probability": -0.05263947016509707
+      }
+    ],
+    "predicted_class_disagreement_count": 0,
+    "explanation": "For this split, both models predict the same class for both test records: both correctly predict the Good Match and both classify the Poor Match as Good Match. Their predicted probabilities differ."
+  },
+  "model_interpretations": {
+    "logistic_regression_coefficients": [
+      {
+        "feature": "semantic_similarity",
+        "coefficient": 0.2860593552241149
+      },
+      {
+        "feature": "skills_overlap",
+        "coefficient": 0.21603173002750883
+      },
+      {
+        "feature": "required_skills_coverage",
+        "coefficient": 0.7014543862142203
+      },
+      {
+        "feature": "experience_difference",
+        "coefficient": 0.7741901872829867
+      },
+      {
+        "feature": "experience_available",
+        "coefficient": 0.0
+      },
+      {
+        "feature": "education_match",
+        "coefficient": 0.21603173002750886
+      },
+      {
+        "feature": "education_available",
+        "coefficient": 0.0
+      }
+    ],
+    "random_forest_feature_importances": [
+      {
+        "feature": "required_skills_coverage",
+        "importance": 0.35824468085106387
+      },
+      {
+        "feature": "semantic_similarity",
+        "importance": 0.22757092198581563
+      },
+      {
+        "feature": "experience_difference",
+        "importance": 0.1919326241134752
+      },
+      {
+        "feature": "skills_overlap",
+        "importance": 0.12118794326241134
+      },
+      {
+        "feature": "education_match",
+        "importance": 0.10106382978723404
+      },
+      {
+        "feature": "experience_available",
+        "importance": 0.0
+      },
+      {
+        "feature": "education_available",
+        "importance": 0.0
+      }
+    ],
+    "interpretation_note": "Logistic Regression coefficients are signed changes in log-odds per standardized feature unit. Random Forest impurity-based importances are non-negative split-contribution summaries. They are different quantities and must not be compared as equivalent magnitudes or causal effects."
+  },
+  "conclusion": "No reliable real-world winning model can be declared from these results. The 2-row test set makes every metric unstable; this is a descriptive comparison of saved experimental artifacts only.",
+  "limitations": [
+    "Only 8 records are available, and every record is synthetic.",
+    "The held-out test set contains only 2 records (one per class), so metric differences are not reliable.",
+    "The Random Forest artifact does not store a dataset SHA-256; its saved dataset path, class counts, feature schema, exact split IDs, and predictions were checked against the current dataset, but byte-for-byte training-data identity cannot be independently proven from that artifact.",
+    "Logistic Regression and Random Forest interpretation values have different definitions and are not directly comparable."
+  ]
+}

@@ -99,7 +99,8 @@ def extract_section(text: str, section_names: list):
         "EDUCATION", "EXPERIENCE", "WORK EXPERIENCE",
         "PROJECTS", "TECHNICAL SKILLS", "SKILLS",
         "CERTIFICATIONS", "ACHIEVEMENTS",
-        "COMPETITIVE PROGRAMMING"
+        "COMPETITIVE PROGRAMMING", "PROFESSIONAL SUMMARY",
+        "SUMMARY", "PROFILE"
     ]
 
     for line in lines:
@@ -128,6 +129,9 @@ def parse_resume(text: str):
         "name": extract_name(text),
         "email": extract_email(text),
         "phone": extract_phone(text),
+        "professional_summary": extract_section(
+            text, ["PROFESSIONAL SUMMARY", "SUMMARY", "PROFILE"]
+        ),
         "skills": extract_skills(text),
         "education": extract_section(
             text, ["EDUCATION"]
@@ -137,5 +141,9 @@ def parse_resume(text: str):
         ),
         "projects": extract_section(
             text, ["PROJECTS"]
-        )
+        ),
+        "certifications": extract_section(
+            text, ["CERTIFICATIONS"]
+        ),
+        "additional_information": None
     }

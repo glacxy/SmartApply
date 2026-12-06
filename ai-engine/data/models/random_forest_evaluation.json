@@ -1,0 +1,192 @@
+{
+  "created_at_utc": "2026-12-05T04:26:08.651430+00:00",
+  "dataset_path": "C:\\Users\\LENOVO\\OneDrive\\Documents\\smartApply\\ai-engine\\data\\processed\\feature_dataset.csv",
+  "model_path": "C:\\Users\\LENOVO\\OneDrive\\Documents\\smartApply\\ai-engine\\data\\models\\random_forest_pipeline.joblib",
+  "dataset_size": 8,
+  "feature_column_order": [
+    "semantic_similarity",
+    "skills_overlap",
+    "required_skills_coverage",
+    "experience_difference",
+    "experience_available",
+    "education_match",
+    "education_available"
+  ],
+  "target_column": "matching_label",
+  "data_checks": {
+    "record_count": 8,
+    "feature_columns": [
+      "semantic_similarity",
+      "skills_overlap",
+      "required_skills_coverage",
+      "experience_difference",
+      "experience_available",
+      "education_match",
+      "education_available"
+    ],
+    "id_excluded_from_features": true,
+    "target_excluded_from_features": true,
+    "numeric_feature_dtype": "float64",
+    "missing_values_by_feature": {
+      "semantic_similarity": 0,
+      "skills_overlap": 0,
+      "required_skills_coverage": 0,
+      "experience_difference": 0,
+      "experience_available": 0,
+      "education_match": 0,
+      "education_available": 0
+    },
+    "duplicate_record_count": 0,
+    "duplicate_record_id_count": 0,
+    "class_distribution": {
+      "0": 3,
+      "1": 5
+    },
+    "target_classes": [
+      0,
+      1
+    ]
+  },
+  "training_sample_count": 6,
+  "testing_sample_count": 2,
+  "training_class_distribution": {
+    "0": 2,
+    "1": 4
+  },
+  "testing_class_distribution": {
+    "0": 1,
+    "1": 1
+  },
+  "split": {
+    "matches_logistic_regression_split": true,
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "training_record_ids": [
+      "synthetic-candidate-002::synthetic-job-002",
+      "synthetic-candidate-003::synthetic-job-003",
+      "synthetic-candidate-004::synthetic-job-004",
+      "synthetic-candidate-001::synthetic-job-001",
+      "synthetic-candidate-005::synthetic-job-005",
+      "synthetic-candidate-006::synthetic-job-006"
+    ],
+    "test_record_ids": [
+      "synthetic-candidate-008::synthetic-job-008",
+      "synthetic-candidate-007::synthetic-job-007"
+    ]
+  },
+  "model_configuration": {
+    "n_estimators": 100,
+    "random_state": 42,
+    "max_depth": null,
+    "min_samples_split": 2,
+    "min_samples_leaf": 1
+  },
+  "evaluation": {
+    "test_sample_count": 2,
+    "accuracy": 0.5,
+    "precision_good_match": 0.5,
+    "recall_good_match": 1.0,
+    "f1_good_match": 0.6666666666666666,
+    "roc_auc": null,
+    "roc_auc_not_calculated_reason": "Not calculated: the held-out test set contains only two rows (one from each class), which is too small for a meaningful ROC-AUC."
+  },
+  "held_out_predictions": [
+    {
+      "record_id": "synthetic-candidate-008::synthetic-job-008",
+      "actual_label": 1,
+      "predicted_label": 1,
+      "probability_good_match": 0.99
+    },
+    {
+      "record_id": "synthetic-candidate-007::synthetic-job-007",
+      "actual_label": 0,
+      "predicted_label": 1,
+      "probability_good_match": 0.86
+    }
+  ],
+  "confusion_matrix": {
+    "labels": [
+      "Poor Match (0)",
+      "Good Match (1)"
+    ],
+    "rows_actual_columns_predicted": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "true_negative": 0,
+    "false_positive": 1,
+    "false_negative": 0,
+    "true_positive": 1
+  },
+  "classification_report": {
+    "Poor Match": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "Good Match": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1-score": 0.6666666666666666,
+      "support": 1.0
+    },
+    "accuracy": 0.5,
+    "macro avg": {
+      "precision": 0.25,
+      "recall": 0.5,
+      "f1-score": 0.3333333333333333,
+      "support": 2.0
+    },
+    "weighted avg": {
+      "precision": 0.25,
+      "recall": 0.5,
+      "f1-score": 0.3333333333333333,
+      "support": 2.0
+    }
+  },
+  "feature_importances": [
+    {
+      "feature": "required_skills_coverage",
+      "importance": 0.35824468085106387
+    },
+    {
+      "feature": "semantic_similarity",
+      "importance": 0.22757092198581563
+    },
+    {
+      "feature": "experience_difference",
+      "importance": 0.1919326241134752
+    },
+    {
+      "feature": "skills_overlap",
+      "importance": 0.12118794326241134
+    },
+    {
+      "feature": "education_match",
+      "importance": 0.10106382978723404
+    },
+    {
+      "feature": "experience_available",
+      "importance": 0.0
+    },
+    {
+      "feature": "education_available",
+      "importance": 0.0
+    }
+  ],
+  "feature_importance_note": "Impurity-based tree feature importance describes how this fitted forest used features for its split decisions. It does not establish causation or real-world hiring importance.",
+  "limitations": [
+    "The dataset has only 8 synthetic records and does not represent real candidates, jobs, or hiring outcomes.",
+    "The held-out test set contains only 2 records (one per class); metrics are highly unstable and cannot establish generalization.",
+    "Feature importances from this tiny sample are unreliable, sensitive to individual rows, and should not be interpreted as real-world hiring priorities.",
+    "The model was not tuned; the test set was used only for the stated final evaluation."
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "created_at_utc": "2026-12-05T04:14:40.546791+00:00",
+  "dataset_path": "C:\\Users\\LENOVO\\OneDrive\\Documents\\smartApply\\ai-engine\\data\\processed\\feature_dataset.csv",
+  "model_path": "C:\\Users\\LENOVO\\OneDrive\\Documents\\smartApply\\ai-engine\\data\\models\\logistic_regression_pipeline.joblib",
+  "dataset_size": 8,
+  "data_checks": {
+    "record_count": 8,
+    "feature_columns": [
+      "semantic_similarity",
+      "skills_overlap",
+      "required_skills_coverage",
+      "experience_difference",
+      "experience_available",
+      "education_match",
+      "education_available"
+    ],
+    "id_excluded_from_features": true,
+    "target_excluded_from_features": true,
+    "numeric_feature_dtype": "float64",
+    "missing_values_by_feature": {
+      "semantic_similarity": 0,
+      "skills_overlap": 0,
+      "required_skills_coverage": 0,
+      "experience_difference": 0,
+      "experience_available": 0,
+      "education_match": 0,
+      "education_available": 0
+    },
+    "duplicate_record_count": 0,
+    "duplicate_record_id_count": 0,
+    "class_distribution": {
+      "0": 3,
+      "1": 5
+    },
+    "target_classes": [
+      0,
+      1
+    ]
+  },
+  "training_record_count": 6,
+  "test_record_count": 2,
+  "training_class_distribution": {
+    "0": 2,
+    "1": 4
+  },
+  "test_class_distribution": {
+    "0": 1,
+    "1": 1
+  },
+  "held_out_record_predictions": [
+    {
+      "record_id": "synthetic-candidate-008::synthetic-job-008",
+      "actual_label": 1,
+      "predicted_label": 1,
+      "probability_good_match": 0.8740141071829663
+    },
+    {
+      "record_id": "synthetic-candidate-007::synthetic-job-007",
+      "actual_label": 0,
+      "predicted_label": 1,
+      "probability_good_match": 0.912639470165097
+    }
+  ],
+  "metrics": {
+    "accuracy": 0.5,
+    "precision_good_match": 0.5,
+    "recall_good_match": 1.0,
+    "f1_good_match": 0.6666666666666666,
+    "roc_auc": null,
+    "roc_auc_not_calculated_reason": "Not calculated: held-out test data has fewer than two observations from each class, making ROC-AUC too unstable to interpret."
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Poor Match (0)",
+      "Good Match (1)"
+    ],
+    "rows_actual_columns_predicted": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "true_negative": 0,
+    "false_positive": 1,
+    "false_negative": 0,
+    "true_positive": 1
+  },
+  "classification_report": {
+    "Poor Match": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "Good Match": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1-score": 0.6666666666666666,
+      "support": 1.0
+    },
+    "accuracy": 0.5,
+    "macro avg": {
+      "precision": 0.25,
+      "recall": 0.5,
+      "f1-score": 0.3333333333333333,
+      "support": 2.0
+    },
+    "weighted avg": {
+      "precision": 0.25,
+      "recall": 0.5,
+      "f1-score": 0.3333333333333333,
+      "support": 2.0
+    }
+  },
+  "coefficient_interpretation": {
+    "intercept": 0.3363628043234721,
+    "features_sorted_by_absolute_coefficient": [
+      {
+        "feature": "experience_difference",
+        "coefficient": 0.7741901872829867,
+        "absolute_magnitude": 0.7741901872829867,
+        "direction": "positive",
+        "training_mean": -0.3333333333333333,
+        "training_scale": 1.9720265943665387
+      },
+      {
+        "feature": "required_skills_coverage",
+        "coefficient": 0.7014543862142203,
+        "absolute_magnitude": 0.7014543862142203,
+        "direction": "positive",
+        "training_mean": 0.875,
+        "training_scale": 0.19094065395649334
+      },
+      {
+        "feature": "semantic_similarity",
+        "coefficient": 0.2860593552241149,
+        "absolute_magnitude": 0.2860593552241149,
+        "direction": "positive",
+        "training_mean": 0.6970348873045178,
+        "training_scale": 0.08980579997276576
+      },
+      {
+        "feature": "education_match",
+        "coefficient": 0.21603173002750886,
+        "absolute_magnitude": 0.21603173002750886,
+        "direction": "positive",
+        "training_mean": 0.8333333333333334,
+        "training_scale": 0.372677996249965
+      },
+      {
+        "feature": "skills_overlap",
+        "coefficient": 0.21603173002750883,
+        "absolute_magnitude": 0.21603173002750883,
+        "direction": "positive",
+        "training_mean": 0.7083333333333334,
+        "training_scale": 0.09316949906249122
+      },
+      {
+        "feature": "experience_available",
+        "coefficient": 0.0,
+        "absolute_magnitude": 0.0,
+        "direction": "zero",
+        "training_mean": 1.0,
+        "training_scale": 1.0
+      },
+      {
+        "feature": "education_available",
+        "coefficient": 0.0,
+        "absolute_magnitude": 0.0,
+        "direction": "zero",
+        "training_mean": 1.0,
+        "training_scale": 1.0
+      }
+    ],
+    "note": "Coefficients are for standardized inputs, are conditional model associations, and do not establish causal effects."
+  },
+  "limitations": [
+    "The dataset contains only 8 synthetic records and is not representative of real candidates or hiring outcomes.",
+    "The held-out test set contains only 2 records (one per class); all metrics are highly unstable and cannot establish generalization.",
+    "The small dataset makes coefficient estimates highly sensitive to individual rows and correlated features.",
+    "No class weighting was applied because the observed 5:3 class distribution is only mildly imbalanced and the sample is too small to justify resampling or weighting."
+  ]
+}

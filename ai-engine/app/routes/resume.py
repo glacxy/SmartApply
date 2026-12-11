@@ -33,7 +33,8 @@ async def upload_resume(
     persistence: MongoPersistenceService = Depends(get_persistence_service),
     ingestion: DocumentIngestionService = Depends(get_document_ingestion_service),
 ) -> ResumeUploadRecordResponse:
-    if file.content_type != "application/pdf":
+    filename = Path(file.filename or "resume.pdf").name
+    if Path(filename).suffix.lower() != ".pdf":
         raise HTTPException(
             status_code=400,
             detail="Only PDF files are allowed.",
@@ -44,7 +45,7 @@ async def upload_resume(
     if len(file_bytes) > max_size:
         raise HTTPException(
             status_code=400,
-            detail="File size must be less than 5 MB.",
+            detail="File size must be 5 MB or smaller.",
         )
     if not file_bytes:
         raise HTTPException(
@@ -68,7 +69,6 @@ async def upload_resume(
         )
     resume_data = ResumeData.model_validate(parse_resume(text))
     candidate_id = "candidate-" + uuid.uuid4().hex
-    filename = Path(file.filename or "resume.pdf").name
     try:
         record = await persistence.save_resume(
             candidate_id,

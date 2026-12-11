@@ -1,13 +1,13 @@
 # SmartApply Step 12: Persistence and Frontend
 
 This step connects the existing resume, job-search, RAG, and ML+RAG services to
-MongoDB and a React workspace. It does not create example candidate/job records
-or alter the trained models.
+MongoDB and a React career-assistant chat. It does not create example
+candidate/job records or alter the trained models.
 
 ## Architecture
 
 ```text
-React workspace
+React career-assistant chat
    |  typed HTTP client (VITE_API_BASE_URL)
    v
 FastAPI routes
@@ -68,12 +68,15 @@ python -m uvicorn app.main:app --reload
 npm run dev
 ```
 
-The local Vite origin is allowed by default. For another frontend origin,
-configure `SMARTAPPLY_CORS_ORIGINS` as a comma-separated list.
+The Vite development server proxies `/api` requests to `http://127.0.0.1:8000`,
+so the browser does not need a cross-origin API URL during local development.
+Set `VITE_API_BASE_URL` only when the API is hosted at another origin; configure
+`SMARTAPPLY_CORS_ORIGINS` to allow that frontend origin.
 
 ## Persistence and evidence indexing
 
-- Resume upload validates a PDF (5 MB maximum), parses it with the existing
+- Resume upload validates the `.pdf` filename and PDF signature (5 MB maximum),
+  independent of browser-provided MIME type, parses it with the existing
   resume parser, assigns a candidate ID, and stores extracted text, structured
   resume fields, filename, and upload time. PII in resume content is persisted
   in configured MongoDB; raw text is not returned by the API.
@@ -88,6 +91,13 @@ configure `SMARTAPPLY_CORS_ORIGINS` as a comma-separated list.
 - Saved jobs reference existing candidate and job records; unknown IDs return
   404. Match analyses preserve their ML result, explanation status, evidence,
   and source references in MongoDB.
+- Chat questions use the existing candidate-filtered RAG endpoint. Job
+  recommendations come from the configured provider and only receive scores
+  after a successful call to the existing matching endpoint. A failed model
+  or missing profile is shown as unavailable, never as a made-up score.
+- The frontend conversation is held for the current page session; the backend
+  does not expose a conversation-history API. Resume records, saved jobs, and
+  match-analysis history continue to be persisted in MongoDB.
 
 ## API
 

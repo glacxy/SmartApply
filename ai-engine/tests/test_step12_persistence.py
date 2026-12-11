@@ -407,6 +407,19 @@ class PersistenceEndpointTests(unittest.TestCase):
         self.assertEqual(stored["extracted_text"], "resume text")
         self.assertNotIn("extracted_text", response.json())
 
+    def test_resume_upload_accepts_pdf_when_browser_mime_type_is_generic(self):
+        with (
+            patch("app.routes.resume.extract_text_from_pdf", return_value="resume text"),
+            patch("app.routes.resume.parse_resume", return_value=make_resume().model_dump()),
+        ):
+            response = self.client.post(
+                "/api/resume/upload",
+                files={"file": ("resume.pdf", b"%PDF-1.7 data", "application/octet-stream")},
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["filename"], "resume.pdf")
+
     def test_resume_upload_rejects_empty_extracted_text(self):
         with patch("app.routes.resume.extract_text_from_pdf", return_value="  \n"):
             response = self.client.post(
